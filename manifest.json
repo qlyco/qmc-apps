@@ -1,0 +1,8 @@
+{
+  "packages": {
+    "boom": "Survive as long as you can",
+    "dash": "Jump over cactuses and bats",
+    "mines": "Find all mines",
+    "snake": "Eat, grow, and do not bite yourself"
+  }
+}

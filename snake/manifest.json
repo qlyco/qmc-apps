@@ -1,0 +1,7 @@
+{
+  "description": "Eat, grow, and do not bite yourself",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

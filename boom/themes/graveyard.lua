@@ -1,0 +1,52 @@
+local STONES = { "round", "broken", "plain", "wide", "bevel" }
+
+return {
+  name = "Graveyard",
+  light = { 0.5, 0.55, 0.75 },
+  has_fog = true,
+  horizon_color = 24,
+  sky = "sky_night",
+  tiles = "graveyard",
+  floor = 0,
+  floors = { [","] = 1, ["@"] = 1, L = 1, C = 1 },
+  wall = { model = "wall" },
+
+  map = {
+    "TTTTTTTTTTTTTTTT",
+    "T##############T",
+    "T#t....,,....t#T",
+    "T#.g.g.,C.g.g.#T",
+    "T#.....,,.....#T",
+    "T#.g.g.L,.g.g.#T",
+    "T#.....,,.....#T",
+    "T#,,,,,,,,,,,,#T",
+    "T#,,,L,,@,L,,,#T",
+    "T#.....,,.....#T",
+    "T#.g.gt,,tg.g.#T",
+    "T#.....,,.....#T",
+    "T#g.g.g,,g.g.g#T",
+    "T#t...L,,L...t#T",
+    "T##############T",
+    "TTTTTTTTTTTTTTTT",
+  },
+  spawn = "g",
+  things = {
+    g = { { models = { "grave" }, z = -0.9 }, { models = STONES, z = 0.6, radius = 0.55 } },
+    t = { { models = { "pine" }, radius = 0.9, is_tall = true } },
+    T = { { models = { "pine" } } },
+    L = { { models = { "lamp" }, radius = 0.25 } },
+    C = { { models = { "crypt" }, x = -1.5, radius = 1.8, is_tall = true } },
+  },
+
+  enemy = {
+    model = "zombie",
+    health = 3,
+    damage = 10,
+    speed = 0.028,
+    blood_color = 17,
+    dirt_color = 8,
+    leg = { x = 0.148, y = 0.446 },
+    arm = { x = 0.25, y = 0.746 },
+    head_y = 0.894,
+  },
+}
