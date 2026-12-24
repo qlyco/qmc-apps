@@ -5,6 +5,8 @@ local TOP = 20
 local START_DELAY = 9
 local FASTEST_DELAY = 3
 local POINTS_PER_SPEED = 5
+local LONGEST_SNAKE = 100
+local BEST_FILE = "/home/snake.txt"
 
 local BOARD_COLOR = 16
 local BODY_COLOR = 18
@@ -31,6 +33,7 @@ crash_sound.sustain = 0
 local normal_colors = {}
 local eat_frames = 0
 local crash_frames = 0
+local best = 0
 
 local snake, direction, next_direction, food, frame, score, is_over
 
@@ -42,6 +45,21 @@ local function is_on_snake(x, y)
   end
 
   return false
+end
+
+local function load_best()
+  if fstat(BEST_FILE) == "file" then
+    best = tonumber(fetch(BEST_FILE)) or 0
+  end
+end
+
+local function add_point()
+  score += 1
+
+  if score > best then
+    best = score
+    store(BEST_FILE, tostring(best))
+  end
 end
 
 local function place_food()
@@ -95,11 +113,15 @@ local function move()
   table.insert(snake, 1, head)
 
   if head.x == food.x and head.y == food.y then
-    score += 1
+    add_point()
     eat_frames = EAT_FRAMES
     playsound(eat_sound, nil, EAT_NOTE)
     place_food()
   else
+    table.remove(snake)
+  end
+
+  if #snake > LONGEST_SNAKE then
     table.remove(snake)
   end
 end
@@ -109,6 +131,7 @@ function _init()
     normal_colors[number] = { palette(number) }
   end
 
+  load_best()
   restart()
 end
 
@@ -148,7 +171,7 @@ end
 
 function _draw()
   clear(0)
-  text("SCORE " .. score, 4, 4, TEXT_COLOR)
+  text("SCORE " .. score .. "   BEST " .. best, 4, 4, TEXT_COLOR)
   text("Arrow keys to move, Esc to leave", 380, 4, 2)
   fillrect(0, TOP, COLUMNS * CELL, ROWS * CELL, BOARD_COLOR)
   fillcircle(food.x * CELL + 10, TOP + food.y * CELL + 10, 7, FOOD_COLOR)
