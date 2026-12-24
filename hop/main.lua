@@ -139,6 +139,7 @@ end
 
 local function die(death)
   player.death = death
+  player.up = 0
   player.dead_frames = 0
   playsound(death == "water" and splash_sound or crash_sound, 1, death == "water" and 12 or -12)
 
@@ -429,21 +430,40 @@ local function draw_player()
   models.draw(get_animal(animal_number), x, y, player.angle, 1, squash, shadow_color)
 end
 
-local function draw_things(lane)
+-- Tracks and logs are under the animal, and a flat animal is under the cars.
+local function find_layer(thing, lane)
+  if thing == player then
+    return player.death == "hit" and 2 or 3
+  end
+
+  return (thing.is_floor or lane.kind == "water") and 1 or 3
+end
+
+local function draw_things(lane, has_player)
   local things = table.clone(lane.things)
   local level = lane.kind == "water" and WATER_LEVEL or 0
 
+  if has_player then
+    table.insert(things, player)
+  end
+
   table.sort(things, function(first, second)
-    if first.is_floor ~= second.is_floor then
-      return first.is_floor == true
+    local first_layer, second_layer = find_layer(first, lane), find_layer(second, lane)
+
+    if first_layer ~= second_layer then
+      return first_layer < second_layer
     end
 
     return first.x < second.x
   end)
 
   for _, thing in things do
-    local x, y = to_screen(thing.x, level, lane.row)
-    models.draw_picture(thing.picture, x // 1, y // 1)
+    if thing == player then
+      draw_player()
+    else
+      local x, y = to_screen(thing.x, level, lane.row)
+      models.draw_picture(thing.picture, x // 1, y // 1)
+    end
   end
 end
 
@@ -458,10 +478,8 @@ local function draw_world()
   end
 
   for row = last, first, -1 do
-    if rows[row] then draw_things(rows[row]) end
-
-    if row == player_row and not is_in_menu then
-      draw_player()
+    if rows[row] then
+      draw_things(rows[row], row == player_row and not is_in_menu)
     end
   end
 end
