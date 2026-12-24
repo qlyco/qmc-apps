@@ -1,0 +1,9 @@
+{
+  "description": "Ski as far as you can, before it gets you",
+  "files": [
+    "manifest.json",
+    "hill.lua",
+    "main.lua",
+    "ski.qspr"
+  ]
+}

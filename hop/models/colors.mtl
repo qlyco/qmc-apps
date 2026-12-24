@@ -1,0 +1,34 @@
+newmtl color1
+Kd 0.290 0.306 0.369
+newmtl color2
+Kd 0.639 0.659 0.710
+newmtl color6
+Kd 0.910 0.314 0.357
+newmtl color10
+Kd 0.910 0.545 0.227
+newmtl color3
+Kd 0.957 0.957 0.925
+newmtl color14
+Kd 0.949 0.820 0.239
+newmtl color11
+Kd 1.000 0.761 0.478
+newmtl color26
+Kd 0.310 0.549 0.941
+newmtl color25
+Kd 0.200 0.322 0.722
+newmtl color17
+Kd 0.184 0.541 0.259
+newmtl color27
+Kd 0.627 0.784 1.000
+newmtl color9
+Kd 0.627 0.353 0.173
+newmtl color7
+Kd 1.000 0.616 0.580
+newmtl color31
+Kd 0.973 0.706 0.878
+newmtl color8
+Kd 0.353 0.200 0.125
+newmtl color18
+Kd 0.388 0.780 0.302
+newmtl color30
+Kd 0.831 0.416 0.784

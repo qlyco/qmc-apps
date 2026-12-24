@@ -1,0 +1,41 @@
+{
+  "description": "Hop over roads, rails and rivers",
+  "files": [
+    "manifest.json",
+    "lanes.lua",
+    "main.lua",
+    "models/ambulance.obj",
+    "models/autumn.obj",
+    "models/bunny.obj",
+    "models/carriage.obj",
+    "models/cat.obj",
+    "models/chick.obj",
+    "models/colors.mtl",
+    "models/cow.obj",
+    "models/delivery.obj",
+    "models/dog.obj",
+    "models/elephant.obj",
+    "models/firetruck.obj",
+    "models/fox.obj",
+    "models/lily.obj",
+    "models/log.obj",
+    "models/panda.obj",
+    "models/penguin.obj",
+    "models/pig.obj",
+    "models/pine.obj",
+    "models/police.obj",
+    "models/sedan.obj",
+    "models/stone.obj",
+    "models/stump.obj",
+    "models/taxi.obj",
+    "models/track.obj",
+    "models/train.obj",
+    "models/tree.obj",
+    "models/truck.obj",
+    "models/van.obj",
+    "models.lua"
+  ],
+  "needs": [
+    "qlycoworks.com/qmc-libs/obj"
+  ]
+}

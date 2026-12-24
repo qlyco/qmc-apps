@@ -1,0 +1,7 @@
+{
+  "description": "Find all mines",
+  "files": [
+    "manifest.json",
+    "main.lua"
+  ]
+}

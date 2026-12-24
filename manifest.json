@@ -1,0 +1,8 @@
+{
+  "packages": {
+    "hop": "Hop over roads, rails and rivers",
+    "mines": "Find all mines",
+    "ski": "Ski as far as you can, before it gets you",
+    "snake": "Eat, grow, and do not bite yourself"
+  }
+}
