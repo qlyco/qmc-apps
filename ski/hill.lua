@@ -65,7 +65,7 @@ local KINDS = {
   STUMP, STUMP, ROCK, ROCK, TWIGS, SNOWMAN, RAMP, WIDE_RAMP,
 }
 
-local small_sprites = loadsprites("ski.qspr")
+local small_sprites = loadsprites("ski.bmp", 16, 16)
 local hill = { gates = {}, things = {} }
 local areas = {}
 local thing_count = 3

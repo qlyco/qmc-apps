@@ -61,18 +61,8 @@ local BUTTON_COLOR = 26
 local GOOD_COLOR = 17
 local BAD_COLOR = 6
 
--- The real colors of the sprites. They come back to normal when the program ends.
-palette(2, 139, 155, 180)
-palette(3, 255, 255, 255)
-palette(4, 63, 38, 49)
-palette(6, 232, 69, 55)
-palette(7, 192, 203, 220)
-palette(15, 238, 248, 254)
-palette(21, 0, 154, 220)
-palette(22, 0, 198, 244)
-palette(23, 207, 231, 247)
-palette(27, 183, 210, 235)
-palette(31, 255, 112, 109)
+-- These colors come back to normal when the program ends.
+loadpalette("ski.bmp")
 
 local MODES = {
   {
