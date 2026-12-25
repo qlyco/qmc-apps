@@ -1,4 +1,4 @@
-local ui = include("ui.lua")
+local ui = include("ui")
 
 local COLUMNS = 24
 local ROWS = 12
