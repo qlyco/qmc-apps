@@ -65,7 +65,7 @@ local KINDS = {
   STUMP, STUMP, ROCK, ROCK, TWIGS, SNOWMAN, RAMP, WIDE_RAMP,
 }
 
-local small_sprites = loadsprites("ski.bmp", 16, 16)
+local small_sprites = loadspr("ski.bmp", 16, 16)
 local hill = { gates = {}, things = {} }
 local areas = {}
 local thing_count = 3
@@ -268,7 +268,7 @@ function hill.draw_ground()
     local step = 1 / scale / PIXEL_SIZE
     local left = view_x / PIXEL_SIZE - SCREEN_WIDTH / 2 * step
 
-    sprline(ground, 0, 0, row, SCREEN_WIDTH - 1, row, left, y / PIXEL_SIZE, step, 0)
+    drawsprline(ground, 0, 0, row, SCREEN_WIDTH - 1, row, left, y / PIXEL_SIZE, step, 0)
   end
 end
 
@@ -286,7 +286,7 @@ local function draw_flat(picture, x, bottom)
     local step = picture.width / (to_x - from_x + 1)
     local picture_row = math.clamp((y - top) // PIXEL_SIZE, 0, picture.height - 1)
 
-    sprline(picture, 0, from_x, row, to_x, row, step / 2, picture_row, step, 0)
+    drawsprline(picture, 0, from_x, row, to_x, row, step / 2, picture_row, step, 0)
   end
 end
 
@@ -294,7 +294,7 @@ end
 -- The place of everything is where it touches the snow.
 local function draw_picture(picture, number, x, y, height)
   local screen_x, screen_y, scale = hill.project(x, y)
-  sprite(picture, number, screen_x - picture.width / 2, screen_y - height * scale - picture.height)
+  drawspr(picture, number, screen_x - picture.width / 2, screen_y - height * scale - picture.height)
 end
 
 function hill.draw_sprite(number, x, y, height)
@@ -347,7 +347,7 @@ function hill.draw_lift(y, moved)
 end
 
 function hill.draw_letter(number, x, y)
-  sprscale(small_sprites, number, x + TILE / 2, y + TILE / 2, PIXEL_SIZE)
+  drawspr(small_sprites, number, x, y, 0, PIXEL_SIZE)
 end
 
 function hill.draw_things(moving_things)
@@ -369,7 +369,7 @@ function hill.draw_things(moving_things)
 
   for _, thing in visible do
     if thing.fog then
-      sprite(thing.fog, 0, 0, 0)
+      drawspr(thing.fog, 0, 0, 0)
     elseif thing.draw then
       thing.draw(thing)
     elseif thing.kind then

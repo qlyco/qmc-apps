@@ -1,4 +1,4 @@
-local ui = include("ui")
+local ui = include("libui")
 
 local COLUMNS = 24
 local ROWS = 12

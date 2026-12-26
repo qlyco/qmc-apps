@@ -5,5 +5,8 @@
     "hill.lua",
     "main.lua",
     "ski.bmp"
+  ],
+  "needs": [
+    "qlycoworks.com/qmc-libs/libui"
   ]
 }

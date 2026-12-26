@@ -1,5 +1,5 @@
 -- Everything is seen from the same angle, so most models are drawn only once and kept as a picture.
-local obj = include("obj")
+local obj = include("libobj")
 
 local SCREEN_WIDTH = 640
 local SCREEN_HEIGHT = 360
@@ -171,7 +171,7 @@ function models.make_picture(model, angle, shadow_color)
 end
 
 function models.draw_picture(picture, x, y)
-  sprite(picture, 0, x + picture.left, y + picture.top)
+  drawspr(picture, 0, x + picture.left, y + picture.top)
 end
 
 return models

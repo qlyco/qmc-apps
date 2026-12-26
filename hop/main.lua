@@ -1,6 +1,6 @@
 chdir(appdir())
 
-local ui = include("ui")
+local ui = include("libui")
 local models = include("models.lua")
 local lanes = include("lanes.lua")
 

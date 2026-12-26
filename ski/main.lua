@@ -1,6 +1,6 @@
 chdir(appdir())
 
-local ui = include("ui")
+local ui = include("libui")
 local hill = include("hill.lua")
 
 local SCREEN_WIDTH = 640
