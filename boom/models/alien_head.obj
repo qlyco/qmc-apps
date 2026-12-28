@@ -1,4 +1,4 @@
-mtllib colors.mtl
+mtllib space.mtl
 v -0.26 0 0.26
 v 0.26 0 -0.26
 v 0.26 0 0.26
@@ -51,10 +51,7 @@ v 0.16 0.72 0.16
 v 0.21 0.72 0.21
 v 0.21 0.72 0.16
 v 0.16 0.72 0.21
-usemtl color1
-f 35 41 33
-f 41 35 36
-usemtl color18
+usemtl crystal
 f 1 2 3
 f 2 1 4
 f 5 6 7
@@ -148,7 +145,10 @@ f 27 49 26
 f 49 27 52
 f 50 27 31
 f 27 50 52
-usemtl color3
+usemtl dark
+f 35 41 33
+f 41 35 36
+usemtl metal
 f 39 42 44
 f 42 39 40
 f 37 43 34

@@ -15,7 +15,7 @@ local GUNS = {
 }
 local LOOKS = {
   pistol = { y = -0.38, size = 1.2, note = 6 },
-  shotgun = { y = -0.33, size = 1.5, note = -4 },
+  shotgun = { y = -0.45, size = 1.1, note = -4 },
   machinegun = { y = -0.4, size = 1.25, note = 10 },
 }
 local SHOVEL = { damage = 2, spread = 0.7, range = 2.6, push = 0.6, hits_all = true }
@@ -166,7 +166,7 @@ function weapons.draw(player)
 
   drawmesh(meshes[gun], 0.24 + sway, look.y - bounce, 0.75 - recoil * 0.08, -recoil * 0.15, -0.2, 0, look.size)
 
-  local x, y = project3d(0.14 + sway, -0.13 - bounce, 1.2)
+  local x, y = project3d(0.18 + sway, -0.27 - bounce, 1.2)
 
   if x and y and flash_frames > 0 then
     fillcircle(x, y, 10 + flash_frames * 3, FLASH_COLOR)
