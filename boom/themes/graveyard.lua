@@ -32,7 +32,7 @@ return {
   spawn = "g",
   things = {
     g = { { models = { "grave" }, z = -0.9 }, { models = STONES, z = 0.6, radius = 0.55 } },
-    t = { { models = { "pine" }, radius = 0.9, is_tall = true } },
+    t = { { models = { "pine" }, radius = 0.6, is_tall = true } },
     T = { { models = { "pine" } } },
     L = { { models = { "lamp" }, radius = 0.25 } },
     C = { { models = { "crypt" }, x = -1.5, radius = 1.8, is_tall = true } },

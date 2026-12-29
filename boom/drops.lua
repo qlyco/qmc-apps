@@ -111,17 +111,23 @@ function drops.draw()
   end
 end
 
+local function draw_thick_line(x1, y1, x2, y2, width, color)
+  local length = math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
+  local side_x, side_y = (y2 - y1) / length * width / 2, (x1 - x2) / length * width / 2
+
+  filltriangle(x1 - side_x, y1 - side_y, x1 + side_x, y1 + side_y, x2 + side_x, y2 + side_y, color)
+  filltriangle(x1 - side_x, y1 - side_y, x2 + side_x, y2 + side_y, x2 - side_x, y2 - side_y, color)
+end
+
 -- A line of light shows where a drop is, also in the fog.
 function drops.draw_beams()
   for _, drop in list do
-    local x, top, size, distance = project3d(drop.x, BEAM_TOP, drop.z)
-    local _, bottom = project3d(drop.x, HEIGHT + 0.5, drop.z)
+    local top_x, top_y, size, distance = project3d(drop.x, BEAM_TOP, drop.z)
+    local bottom_x, bottom_y = project3d(drop.x, HEIGHT + 0.5, drop.z)
 
-    if x and bottom and is_visible(drop) then
-      local width = math.max(1, size * BEAM_WIDTH)
-
+    if top_x and bottom_x and is_visible(drop) then
       depth(distance)
-      fillrect(x - width / 2, top, width, bottom - top, KINDS[drop.kind].color)
+      draw_thick_line(top_x, top_y, bottom_x, bottom_y, math.max(1, size * BEAM_WIDTH), KINDS[drop.kind].color)
     end
   end
 
