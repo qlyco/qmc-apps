@@ -2,10 +2,10 @@
   "description": "Jump over cactuses and bats",
   "files": [
     "manifest.json",
-    "cloud.bmp",
-    "ground.bmp",
-    "hills.bmp",
+    "cloud.png",
+    "ground.png",
+    "hills.png",
     "main.lua",
-    "sprites.bmp"
+    "sprites.png"
   ]
 }

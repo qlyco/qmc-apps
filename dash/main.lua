@@ -34,10 +34,10 @@ local BOX_COLOR = 3
 local BAT, CACTUS = 2, 5
 local BAT_FRAMES = 3
 
-local sprites = loadspr("sprites.bmp", 24, 24)
-local ground = loadspr("ground.bmp")
-local hills = loadspr("hills.bmp")
-local cloud = loadspr("cloud.bmp")
+local sprites = loadspr("sprites.png", 24, 24)
+local ground = loadspr("ground.png")
+local hills = loadspr("hills.png")
+local cloud = loadspr("cloud.png")
 
 local CLOUDS = { { x = 30, y = 30 }, { x = 170, y = 60 }, { x = 290, y = 24 } }
 

@@ -163,7 +163,7 @@ local function create_fog()
 end
 
 local function load_sprites(name, size)
-  return loadspr(level.folder .. "/pictures/" .. name .. ".bmp", size, size)
+  return loadspr(level.folder .. "/pictures/" .. name .. ".png", size, size)
 end
 
 function level.load(folder, new_theme)
